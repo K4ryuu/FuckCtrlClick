@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# Swift and Xcode
+.build/
+.swiftpm/
+xcuserdata/
+dist/
+
+# Signing keys and local settings
+.env
+*.p12
+*.pem
+*.key
