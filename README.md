@@ -63,12 +63,6 @@ Click the menu bar icon:
 - Accessibility is the only permission it needs. macOS requires it for changing
   a click.
 
-## Games and anti-cheat
-
-It does not automate anything or touch the game, it only removes one flag from
-your own click. No anti-cheat vendor has approved it though, so using it in
-online games is at your own risk.
-
 ## Building it yourself
 
 Needs Xcode 26 or its command line tools.
@@ -90,8 +84,10 @@ from [CHANGELOG.md](CHANGELOG.md), then tags and uploads after asking.
 
 ## Thanks
 
-[DisableCtrlClick](https://github.com/achendev/DisableCtrlClick) does the same
-system-wide and showed that the approach works.
+Thanks to [DisableCtrlClick](https://github.com/achendev/DisableCtrlClick) for
+showing how to do this. I just needed a bit more: picking the apps it works in,
+a menu that stays open while you change things, a permission that survives
+updates, and a ready DMG to download.
 
 ## License
 
