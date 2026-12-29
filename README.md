@@ -1,7 +1,7 @@
 # FuckCtrlClick
 
 Crouch with Ctrl, shoot with left click, and macOS turns it into a right click.
-This stops that, only in the apps you pick.
+This stops that, everywhere or only in the apps you pick.
 
 A tiny native menu bar app. No Electron, no telemetry, no network code at all.
 
@@ -15,10 +15,10 @@ for an app this basic. So here it is, free and open source.
 ## What it does
 
 - Ctrl + left click stays a plain left click. Real right clicks are untouched.
-- Works only in the apps you choose. Roblox is on by default, everywhere else
-  Ctrl + click behaves as usual. There is an **Everywhere** switch too.
-- While no chosen app is in front the filter is switched off, and macOS sends
-  it no events at all.
+- Works everywhere out of the box. Turn **Everywhere** off to pick the apps
+  yourself, Ctrl + click then behaves as usual in all the others.
+- With your own list the filter is off while none of those apps is in front,
+  and macOS sends it no events at all.
 
 ## Install
 
@@ -38,8 +38,8 @@ If macOS says the app is damaged, clear the download flag by hand:
 xattr -dr com.apple.quarantine /Applications/FuckCtrlClick.app
 ```
 
-**4. Allow it** in **System Settings → Privacy & Security → Accessibility**, then
-switch back to your game.
+**4. Allow it** in **System Settings → Privacy & Security → Accessibility**. It
+starts working as soon as you switch to another app.
 
 **Upgrading?** Quit the app, replace it and open the new one. macOS can block the
 new download once more (step 3), but the Accessibility permission stays.
@@ -50,16 +50,16 @@ Click the menu bar icon:
 
 | Item | What it does |
 |---|---|
-| Everywhere | Covers every app. Your list is kept for when you turn it off |
-| App names | The chosen apps, plus the one in front. Click to add or remove |
+| Everywhere | Covers every app, on by default. Your list is kept |
+| App names | With Everywhere off: your apps, plus the one in front. Click to add or remove |
 | Open at Login | Starts with your Mac |
 | Show in Menu Bar | Turn it off to hide the icon. Open the app again to get the menu back |
 
 ## Privacy
 
-- It sees presses and releases of the left mouse button in the chosen apps. No
-  keys, no mouse movement, no other buttons.
-- It saves the list of chosen apps, nothing else, and sends nothing anywhere.
+- It sees presses and releases of the left mouse button, with your own list only
+  in those apps. No keys, no mouse movement, no other buttons.
+- It saves the menu settings, nothing else, and sends nothing anywhere.
 - Accessibility is the only permission it needs. macOS requires it for changing
   a click.
 

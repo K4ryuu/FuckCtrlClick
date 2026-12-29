@@ -6,11 +6,11 @@ struct TargetApps {
     private static let everywhereKey = "everywhere"
     var defaults = UserDefaults.standard
 
-    var ids: [String] { defaults.stringArray(forKey: Self.idsKey) ?? ["com.roblox.RobloxPlayer"] }
+    var ids: [String] { defaults.stringArray(forKey: Self.idsKey) ?? [] }
 
-    /// Overrides the list while on, the list itself is kept.
+    /// On by default. Overrides the list while on, the list itself is kept.
     var everywhere: Bool {
-        get { defaults.bool(forKey: Self.everywhereKey) }
+        get { defaults.object(forKey: Self.everywhereKey) as? Bool ?? true }
         nonmutating set { defaults.set(newValue, forKey: Self.everywhereKey) }
     }
 

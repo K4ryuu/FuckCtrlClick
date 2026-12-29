@@ -11,8 +11,8 @@ First public release.
 
 ### Added
 
-- Ctrl + left click stays a left click in the apps you pick. Roblox is on by default.
-- **Everywhere** switch that covers every app and keeps your list.
-- The filter is switched off while no chosen app is in front.
+- Ctrl + left click stays a left click in every app.
+- Turn **Everywhere** off to use it only in the apps you pick. The filter is then
+  off while none of them is in front.
 - Open at Login.
 - The menu bar icon can be hidden, opening the app again brings the menu up.

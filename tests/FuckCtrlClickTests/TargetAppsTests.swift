@@ -13,30 +13,32 @@ import Testing
         targets = TargetApps(defaults: defaults)
     }
 
-    @Test func onlyRobloxIsOnByDefault() {
-        #expect(targets.isActive(in: "com.roblox.RobloxPlayer"))
+    @Test func worksEverywhereByDefault() {
+        #expect(targets.isActive(in: "com.example.game"))
+        #expect(targets.isActive(in: nil))
+        #expect(targets.ids.isEmpty)
+    }
+
+    @Test func onlyChosenAppsCountWithEverywhereOff() {
+        targets.toggle("com.example.game")
+        targets.everywhere = false
+        #expect(targets.isActive(in: "com.example.game"))
         #expect(!targets.isActive(in: "com.apple.Safari"))
         #expect(!targets.isActive(in: nil))
     }
 
-    @Test func everywhereCoversAllAppsAndKeepsTheList() {
-        targets.everywhere = true
-        #expect(targets.isActive(in: "com.apple.Safari"))
-        #expect(targets.isActive(in: nil))
+    @Test func everywhereKeepsTheList() {
+        targets.toggle("com.example.game")
         targets.everywhere = false
-        #expect(!targets.isActive(in: "com.apple.Safari"))
-        #expect(targets.ids == ["com.roblox.RobloxPlayer"])
+        targets.everywhere = true
+        #expect(TargetApps(defaults: defaults).ids == ["com.example.game"])
     }
 
     @Test func toggleAddsThenRemovesAndPersists() {
         targets.toggle("com.example.game")
-        #expect(TargetApps(defaults: defaults).ids == ["com.roblox.RobloxPlayer", "com.example.game"])
+        targets.toggle("com.example.editor")
+        #expect(TargetApps(defaults: defaults).ids == ["com.example.game", "com.example.editor"])
         targets.toggle("com.example.game")
-        #expect(TargetApps(defaults: defaults).ids == ["com.roblox.RobloxPlayer"])
-    }
-
-    @Test func removingTheLastAppDoesNotBringTheDefaultBack() {
-        targets.toggle("com.roblox.RobloxPlayer")
-        #expect(targets.ids.isEmpty)
+        #expect(TargetApps(defaults: defaults).ids == ["com.example.editor"])
     }
 }
